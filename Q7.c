@@ -11,7 +11,7 @@ int main()
     scanf("%d", &n);
 
     printf("Enter elements:\n");
-    for (p = arr; p < arr + n; p++)
+    for (p = &arr[0]; p < arr + n; p++)
         scanf("%d", p);
 
     largest = *arr;
