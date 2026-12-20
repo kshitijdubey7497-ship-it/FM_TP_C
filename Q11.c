@@ -1,5 +1,6 @@
-
 #include <stdio.h>
+
+//Program to sort an array using either bubble sort or election sort and index elements using binary search
 
 int main()
 {
@@ -9,27 +10,40 @@ int main()
     int low, high, mid;
     int found = 0;
 
-    do
+    printf("Enter the number of elements (1-100): ");
+    while (scanf("%d", &n) != 1 || n < 1 || n > 100)
     {
-        printf("Enter the number of elements (1-100): ");
-        scanf("%d", &n);
-
-        if (n < 1 || n > 100)
-        {
-            printf("Number of elements must be between 1-100.\n");
-        }
-
-    } while (n < 1 || n > 100);
+        printf("Invalid input! Enter a number between 1 and 100: ");
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF)
+            ;
+        if (ch == EOF)
+            return 1;
+    }
 
     printf("Enter the array elements: ");
-    for (i = 0; i < n; i++)
-        scanf("%d", &arr[i]);
+    for(i = 0; i < n; i++)
+    {
+        while(scanf("%d", &arr[i]) != 1)
+        {
+            printf("Invalid input! Enter an integer: ");
+            int ch;
+            while((ch = getchar()) != '\n' && ch != EOF)
+                ;
+        }
+    }
 
     printf("Choose sorting algorithm:\n");
     printf("1. Bubble Sort\n");
     printf("2. Selection Sort\n");
     printf("Enter your choice: ");
-    scanf("%d", &choice);
+    while (scanf("%d", &choice) != 1)
+    {
+        printf("Invalid input! Please input either zerp or one: ");
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF)
+            ;
+    }
 
     switch (choice)
     {
@@ -58,9 +72,7 @@ int main()
                 for (j = i + 1; j < n; j++)
                 {
                     if (arr[j] < arr[min])
-                    {
                         min = j;
-                    }
                 }
 
                 temp = arr[i];
