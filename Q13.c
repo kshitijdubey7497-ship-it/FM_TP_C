@@ -7,7 +7,13 @@ int main()
     int i, j, k, n;
 
     printf("Enter the number of rows: ");
-    scanf("%d", &n);
+    while (scanf("%d", &n) != 1)
+    {
+        printf("Invalid input! Please enter an integer: ");
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF)
+            ;
+    }
 
     for(i = 1; i <= n; i++)
     {
