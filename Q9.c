@@ -8,7 +8,6 @@ int main()
     int matrix[4][4];
     int sum, diagonalsum;
     int i, j;
-    
     sum = 0;
     diagonalsum = 0;
 
@@ -21,7 +20,8 @@ int main()
             while(scanf("%d", &matrix[i][j]) != 1)
                 {
                     printf("Invalid input! Enter an integer: ");
-                    while(getchar() != '\n');
+                    while(getchar() != '\n')
+                        ;
                 }
         }
     }
@@ -31,7 +31,7 @@ int main()
     {
         for(j = 0; j < 4; j++)
         {
-            printf("%d", matrix[i][j]);
+            printf("%d\t", matrix[i][j]);
         }
         printf("\n");
     }
