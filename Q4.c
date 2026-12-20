@@ -1,24 +1,31 @@
 #include<stdio.h>
+#include<string.h>
 
 //program to simulate a simple login system with 3 attempts to enter the correct password
 
 int main()
 {
     int attempts = 0;
-    int password;
+    char password[1000], correctpassword[1000];
 
-    do{
+    printf("Enter the correct password: ");
+    fgets(correctpassword, 1000, stdin);
+
+    do
+    {
         printf("Enter the password: ");
-        scanf("%d", &password);
+        fgets(password, 1000, stdin);
 
-        if(password == 1234)
+        if(strcmp(password, correctpassword) == 0)
         {
             printf("Correct password. Access Granted.\n");
             return 0;
         }
-        else{
+        else
+        {
             attempts++;
             printf("Incorrect password.\n");
+            printf("%d attempts remaining.\n", 3 - attempts);
         }
     } while(attempts < 3);
 
