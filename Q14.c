@@ -1,6 +1,7 @@
-
 #include <stdio.h>
 #include <ctype.h>
+
+//program to read a file and count the number of characters, words, and lines in a file
 
 int main()
 {
