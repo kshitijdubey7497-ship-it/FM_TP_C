@@ -1,39 +1,70 @@
-#include<stdio.h>
+#include <stdio.h>
 
-//Write a program to determine if the sum of three user-input integers is even or odd as well as if the number is prime or composite.//
+//Program to determine if the sum of three user-input integers is even or odd as well as if
+//the number is prime or composite.
 
 int main()
 {
     int i, n1, n2, n3;
-    int sum, comp;
+    int sum, comp = 0;
 
-    comp = 0;
+    printf("Enter first integer: ");
+    while (scanf("%d", &n1) != 1)
+    {
+        printf("Invalid input! Please enter an integer: ");
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF)
+            ;
+        if (ch == EOF)
+            return 1;
+    }
 
-    printf("Enter first integer: \n");
-    scanf("%d", &n1);
-    printf("Enter second integer: \n");
-    scanf("%d", &n2);
-    printf("Enter third integer: \n");
-    scanf("%d", &n3);
+    printf("Enter second integer: ");
+    while (scanf("%d", &n2) != 1)
+    {
+        printf("Invalid input! Please enter an integer: ");
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF)
+            ;
+        if (ch == EOF)
+            return 1;
+    }
+
+    printf("Enter third integer: ");
+    while (scanf("%d", &n3) != 1)
+    {
+        printf("Invalid input! Please enter an integer: ");
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF)
+            ;
+        if (ch == EOF)
+            return 1;
+    }
 
     sum = n1 + n2 + n3;
 
-    if(sum % 2 == 0)
+    if (sum % 2 == 0)
         printf("The sum is Even.\n");
-    else printf("The sum is Odd.\n");
+    else
+        printf("The sum is Odd.\n");
 
-    for(i = 2; i <= sum / 2; i++)
+    if (sum <= 1)
+        printf("The number is neither prime nor composite.\n");
+    else
     {
-        if(sum % i == 0)
+        for (i = 2; i <= sum / i; i++)
         {
-            printf("The number is composite\n");
-            comp = 1;
-            break;
+            if (sum % i == 0)
+            {
+                printf("The number is composite.\n");
+                comp = 1;
+                break;
+            }
         }
-    }
 
-    if(comp == 0)
-        printf("The number is prime.\n");
+        if (comp == 0)
+            printf("The number is prime.\n");
+    }
 
     return 0;
 }
