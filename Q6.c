@@ -11,7 +11,6 @@ int main()
     char arr[1000];
     char temp;
     int i, nvowels, nconsonants, scrambler;
-
     srand(time(NULL));
 
     nvowels = 0;
@@ -19,14 +18,10 @@ int main()
 
     printf("Enter a string of characters:\n");
     fgets(arr, 1000, stdin);
-
-    for(i = 0; arr[i] != '\0'; i++)
+    for(i = 0; i < 1000; i++)
     {
         if(arr[i] == '\n')
-        {
             arr[i] = '\0';
-            break;
-        }
     }
 
     for(i = 0; arr[i] != '\0'; i++)
