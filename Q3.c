@@ -8,7 +8,15 @@ int main()
     float bill;
 
     printf("Enter the number of units consumed: ");
-    scanf("%d", &units);
+    while (scanf("%d", &units) != 1 || units <= 0)
+    {
+        printf("Invalid input! Please enter a positive integer: ");
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF)
+            ;
+        if (ch == EOF)
+            return 1;
+    }
 
     bill = units*5;
     if(units > 100)
@@ -16,7 +24,7 @@ int main()
     if(units > 300)
         bill = bill + (units - 300)*2;
 
-    printf("The total bill is: %f", bill);
+    printf("The total bill is: %0.2f", bill);
 
     return 0;
 }
