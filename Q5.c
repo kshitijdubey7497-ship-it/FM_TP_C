@@ -5,11 +5,30 @@
 int main()
 {
     char arr[100];
-    int i, j, k, l;
-    int size = 100;
+    int i, j, k, l, valid;
+    int check = 0, size = 100;
 
-    printf("Enter an array of integers:\n");
-    fgets(arr, size, stdin);
+    while (1)
+    {
+        valid = 1;
+
+        printf("Enter a string of digits: ");
+        fgets(arr, sizeof(arr), stdin);
+
+        for (i = 0; arr[i] != '\0' && arr[i] != '\n'; i++)
+        {
+            if (arr[i] < '0' || arr[i] > '9')
+            {
+                valid = 0;
+                break;
+            }
+        }
+
+        if (valid && i > 0)
+            break;
+
+        printf("Invalid input! Enter digits only.\n");
+    }
 
     for(i = '0'; i <= '9'; i++)
     {
