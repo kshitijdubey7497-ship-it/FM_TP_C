@@ -7,8 +7,16 @@ int main()
     int secs, mins, hrs;
 
     printf("Enter the runtime in seconds: \n");
-    scanf("%d", &secs);
-
+    while (scanf("%d", &secs) != 1 || secs <= 0)
+    {
+        printf("Invalid input! Please enter a positive integer: ");
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF)
+            ;
+        if (ch == EOF)
+            return 1;
+    }
+    
     hrs = secs / 3600;
     secs = secs % 3600;
     mins = secs / 60;
