@@ -1,5 +1,6 @@
-
 #include <stdio.h>
+
+//Program to compress a string by replacing consecutive duplicate characters with their count
 
 void compress(char str[], int i)
 {
