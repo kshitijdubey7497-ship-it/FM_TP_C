@@ -4,7 +4,6 @@
 //inventory (i.e., quantity * price), Finds the product with the highest quantity and the product with the
 //highest Price and displays their details.
 
-
 struct Product
 {
     int id;
@@ -20,33 +19,36 @@ int main()
     int maxQty, maxPrice;
     float total = 0;
 
-    do
+    printf("Enter the number of products: ");
+    while(scanf("%d", &n) != 1)
     {
-        printf("Enter the number of products: ");
-        scanf("%d", &n);
-        if (n < 1 || n > 100)
-            printf("Number of products must be between 1-100.\n");
-    } while (n < 1 || n > 100);
+        printf("Invalid input! Please enter an integer: ");
+        int ch;
+        while ((ch = getchar()) != '\n' && ch != EOF)
+            ;
+    }
 
     for (i = 0; i < n; i++)
     {
         printf("Enter details of product %d:\n", i + 1);
-
         printf("Product ID: ");
-        scanf("%d", &p[i].id);
-
+        while (scanf("%d", &p[i].id) != 1)
+        {
+            printf("Invalid input! Please enter an integer: ");
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF)
+                ;
+        }
         printf("Product Name: ");
         scanf(" %49[^\n]", p[i].name);
-
-        do
+        printf("Quantity: ");
+        while (scanf("%d", &p[i].quantity) != 1)
         {
-            printf("Quantity: ");
-            scanf("%d", &p[i].quantity);
-            if (p[i].quantity < 1 || p[i].quantity > 100)
-                printf("Quantity must be between 1-100.\n");
-        } while (n < 1 || n > 100);
-
-
+            printf("Invalid input! Please enter an integer: ");
+            int ch;
+            while ((ch = getchar()) != '\n' && ch != EOF)
+                ;
+        }
         printf("Price: ");
         scanf("%f", &p[i].price);
 
@@ -59,12 +61,11 @@ int main()
     {
         if (p[i].quantity > p[maxQty].quantity)
             maxQty = i;
-
         if (p[i].price > p[maxPrice].price)
             maxPrice = i;
     }
 
-    printf("Total inventory value: %.2f\n", total);
+    printf("Total inventory value: %0.2f\n", total);
 
     printf("Product with highest quantity:\n");
     printf("ID: %d\n", p[maxQty].id);
